@@ -1,7 +1,15 @@
+"""
+Build the reporting marts with month-aligned window replace and reconciliation checks:
+sales_daily, restaurant_performance_monthly (incl. revenue per active day),
+loyalty_comparison_monthly (members vs non-members, individuals only).
+Reads:  ltv_silver.order_lines, ltv_silver.orders, ltv_gold.customer_profile_snapshot
+Writes: ltv_gold.sales_daily, ltv_gold.restaurant_performance_monthly, ltv_gold.loyalty_comparison_monthly
+"""
+
 import sys
 from datetime import date, timedelta
 from pyspark.sql import functions as F, Window
-import glue.lib.ltv_common as lc
+import ltv_common as lc
 
 args = lc.resolve_args(sys.argv, ["JOB_NAME", "RUN_DATE", "LOOKBACK_DAYS"])
 sc, glue_context, spark, job = lc.create_context(args)

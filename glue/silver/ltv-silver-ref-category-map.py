@@ -1,7 +1,14 @@
+"""
+Load the version-controlled category mapping and validate it (no duplicates, no blanks,
+every raw category in Bronze covered).
+Reads:  reference/ref_category_map.csv, Bronze order_items
+Writes: ltv_silver.ref_category_map (replaced)
+"""
+
 import sys
 from awsglue.utils import getResolvedOptions
 from pyspark.sql import functions as F
-import glue.lib.ltv_common as lc
+import ltv_common as lc
 
 args = getResolvedOptions(sys.argv, ["JOB_NAME", "BRONZE_BUCKET", "MAP_PATH"])
 sc, glue_context, spark, job = lc.create_context(args)

@@ -1,7 +1,15 @@
+"""
+Point-in-time monthly customer profile: lifetime value, RFM, churn status, CLV tier, as-of loyalty
+and business flags, and predicted 12-month CLV from the model in clv_model_params (with lineage).
+MODE=daily rewrites the current month; MODE=backfill rebuilds every month.
+Reads:  ltv_gold.fact_customer_daily_activity, ltv_silver.orders, ltv_silver.dim_customer, ltv_gold.clv_model_params
+Writes: ltv_gold.customer_profile_snapshot; checks no row uses data after its as_of_date
+"""
+
 import sys
 from datetime import date, timedelta
 from pyspark.sql import functions as F, Window
-import glue.lib.ltv_common as lc
+import ltv_common as lc
 
 args = lc.resolve_args(sys.argv, ["JOB_NAME", "RUN_DATE", "MODE", "MODEL_VERSION", "PARAM_CALIBRATION_MONTH", 
                                     "BIZ_ORDERS_PER_DAY", "BIZ_STORES_PER_DAY"])

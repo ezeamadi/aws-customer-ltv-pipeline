@@ -1,7 +1,14 @@
+"""
+Customer x purchase-day fact: orders, revenue, gaps between purchases and cumulative value,
+computed over full history and written for a month-aligned lookback window (atomic replace).
+Reads:  ltv_silver.orders, ltv_silver.dim_customer
+Writes: ltv_gold.fact_customer_daily_activity; reconciles to Silver to the cent
+"""
+
 import sys
 from datetime import date, timedelta
 from pyspark.sql import functions as F, Window
-import glue.lib.ltv_common as lc
+import ltv_common as lc 
 
 args = lc.resolve_args(sys.argv, ["JOB_NAME", "RUN_DATE", "LOOKBACK_DAYS"])
 sc, glue_context, spark, job = lc.create_context(args)

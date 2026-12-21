@@ -1,9 +1,17 @@
+"""
+Clean one Bronze drawer into Silver order lines: exclude test data, quarantine invalid rows,
+subtract bottle deposits from revenue, derive the New York business date, map categories,
+HMAC-hash card numbers (salt from SSM), then diff-then-MERGE only new or changed rows.
+Reads:  Bronze order_items + order_item_options (one load_date), ltv_silver.ref_category_map
+Writes: ltv_silver.order_lines, ltv_silver.quarantine
+"""
+
 import sys, hmac, hashlib
 from datetime import date
 import boto3
 from pyspark.sql import functions as F, Window
 from pyspark.sql.types import StringType, DecimalType
-import glue.lib.ltv_common as lc
+import ltv_common as lc
 
 args = lc.resolve_args(sys.argv, ["JOB_NAME", "LOAD_DATE", "BRONZE_BUCKET", "SALT_PARAM"])
 

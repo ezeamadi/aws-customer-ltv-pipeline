@@ -1,7 +1,14 @@
+"""
+Weekly Iceberg maintenance for every Silver, Gold and ops table: compaction, manifest rewrite,
+snapshot expiry (RETAIN_DAYS, keep RETAIN_LAST), orphan-file removal (dry-run option, >= 3 days old).
+Prints before/after stats; continues past a failing table and fails at the end.
+Reads/writes: all lakehouse Iceberg tables and their metadata
+"""
+
 import sys
 from datetime import datetime, timedelta, timezone
 from pyspark.sql import functions as F
-import glue.lib.ltv_common as lc
+import ltv_common as lc
 
 args = lc.resolve_args(sys.argv, ["JOB_NAME", "RETAIN_DAYS", "RETAIN_LAST", "ORPHAN_DAYS", "ORPHAN_DRY_RUN"])
 sc, glue_context, spark, job = lc.create_context(args)

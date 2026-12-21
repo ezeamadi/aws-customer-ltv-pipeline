@@ -1,8 +1,16 @@
+"""
+Validate and calibrate predicted CLV. MODE=backtest: measure factors on an earlier cutoff and score
+model variants against actual next-12-month spend (bias, WAPE, top-20% capture, by group).
+MODE=calibrate_only: measure status x tenure factors on one month for production use.
+Reads:  ltv_gold.customer_profile_snapshot, ltv_gold.fact_customer_daily_activity
+Writes: ltv_gold.clv_backtest, ltv_gold.clv_model_params (delete-then-append, rerun-safe)
+"""
+
 import sys
 from datetime import date
 from awsglue.utils import getResolvedOptions
 from pyspark.sql import functions as F, Window
-import glue.lib.ltv_common as lc
+import ltv_common as lc 
 
 args = getResolvedOptions(sys.argv, ["JOB_NAME", "MODE", "CUTOFF_MONTH", "CALIBRATION_MONTH", "MIN_CELL", "POPULATION"])
 sc, glue_context, spark, job = lc.create_context(args)

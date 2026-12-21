@@ -1,3 +1,9 @@
+"""
+One-time setup: create the ltv_source database and tables in RDS SQL Server and load the source CSVs.
+Reads:  landing CSVs in the Bronze bucket (landing/initial/)
+Writes: SQL Server dbo.order_items, dbo.order_item_options, dbo.date_dim (typed, cast-checked, recounted)
+"""
+
 import sys, json
 import boto3
 from awsglue.utils import getResolvedOptions

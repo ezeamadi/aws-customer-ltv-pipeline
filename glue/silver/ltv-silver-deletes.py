@@ -1,7 +1,15 @@
+"""
+Soft-delete detection without CDC: compare Silver lines with the day's source key snapshot.
+Guards: only lines created before the snapshot are judged; a circuit breaker refuses to delete
+more than MAX_DELETE_PCT of active lines. Restores keys that reappear; cascades to options.
+Reads:  Bronze order_items_keys (one load_date), ltv_silver.order_lines
+Writes: is_deleted / deleted_at in ltv_silver.order_lines and ltv_silver.order_line_options
+"""
+
 import sys
 from pyspark.sql import functions as F
 from datetime import date
-import glue.lib.ltv_common as lc
+import ltv_common as lc
 
 args = lc.resolve_args(sys.argv, ["JOB_NAME", "LOAD_DATE", "BRONZE_BUCKET", "MAX_DELETE_PCT", "TEST_DROP_KEYS"])
 sc, glue_context, spark, job = lc.create_context(args)

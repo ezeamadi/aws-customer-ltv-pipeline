@@ -1,4 +1,7 @@
-"""Shared helpers for every LTV pipeline Glue job."""
+"""
+Shared helpers for every LTV pipeline Glue job.
+"""
+
 import json
 import traceback
 from datetime import datetime, timezone

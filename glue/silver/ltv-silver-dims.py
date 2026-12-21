@@ -1,3 +1,11 @@
+"""
+Build the Type-1 dimensions. dim_customer: signup date decoded from the ObjectId, first/last order,
+loyalty membership, deterministic home restaurant, suspected-business flag with its evidence.
+dim_restaurant: onboarding date, active days, primary app.
+Reads:  ltv_silver.orders
+Writes: ltv_silver.dim_customer, ltv_silver.dim_restaurant (replaced)
+"""
+
 import sys
 from pyspark.sql import functions as F, Window
 import ltv_common as lc

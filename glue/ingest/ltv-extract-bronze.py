@@ -1,7 +1,14 @@
+"""
+Daily extract from SQL Server to Bronze: full or incremental (logical day + lookback window),
+plus a full key snapshot used for delete detection. One audited step per table.
+Reads:  SQL Server via the Glue JDBC connection (VPC)
+Writes: s3://<bronze>/<table>/load_date=<RUN_DATE>/ (Parquet); checks source = extracted = written
+"""
+
 import sys
 from datetime import date, datetime, timedelta
 from pyspark.sql import functions as F
-import glue.lib.ltv_common as lc
+import ltv_common as lc
 
 args = lc.resolve_args(sys.argv, ["JOB_NAME", "RUN_DATE", "MODE", "LOOKBACK_HOURS", "DB_HOST", "DB_SECRET_ARN", "BRONZE_BUCKET"])
 

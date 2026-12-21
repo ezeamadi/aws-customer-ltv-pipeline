@@ -1,7 +1,14 @@
+"""
+Build one row per order from non-deleted lines. Fails if order-level attributes conflict
+across lines; reconciles order and revenue totals with the lines.
+Reads:  ltv_silver.order_lines
+Writes: ltv_silver.orders (replaced, partitioned by month)
+"""
+
 import sys
 from pyspark.sql import functions as F
 from pyspark.sql.functions import partitioning  
-import glue.lib.ltv_common as lc
+import ltv_common as lc
 
 args = lc.resolve_args(sys.argv, ["JOB_NAME"])
 sc, glue_context, spark, job = lc.create_context(args)

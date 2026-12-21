@@ -1,8 +1,15 @@
+"""
+Clean option rows, attach each option to its parent line's business date,
+deduplicate exact copies, then diff-then-MERGE.
+Reads:  Bronze order_item_options (one load_date), ltv_silver.order_lines
+Writes: ltv_silver.order_line_options, ltv_silver.quarantine
+"""
+
 import sys
 from datetime import date
 from pyspark.sql import functions as F, Window
 from pyspark.sql.types import DecimalType
-import glue.lib.ltv_common as lc
+import ltv_common as lc
 
 args = lc.resolve_args(sys.argv, ["JOB_NAME", "LOAD_DATE", "BRONZE_BUCKET"])
 

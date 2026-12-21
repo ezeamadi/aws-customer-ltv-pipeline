@@ -1,7 +1,13 @@
+"""
+Smoke test for the shared library: wraps a dummy step with the audit helper and prints
+the resulting audit rows and Iceberg snapshots.
+Writes: ltv_ops.pipeline_audit
+"""
+
 import sys
 from datetime import date
 from awsglue.utils import getResolvedOptions
-import glue.lib.ltv_common as lc
+import ltv_common as lc
 
 args = getResolvedOptions(sys.argv, ["JOB_NAME"])
 sc, glue_context, spark, job = lc.create_context(args)

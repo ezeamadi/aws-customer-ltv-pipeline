@@ -1,8 +1,15 @@
+"""
+Generate the calendar (ISO weeks, US federal holidays with the observed-day rule)
+and compare it with the source's 2023-only date_dim.
+Reads:  Bronze date_dim (for the comparison)
+Writes: ltv_silver.dim_date (replaced)
+"""
+
 import sys
 from datetime import date, timedelta
 from awsglue.utils import getResolvedOptions
 from pyspark.sql import functions as F
-import glue.lib.ltv_common as lc
+import ltv_common as lc
 
 args = getResolvedOptions(sys.argv, ["JOB_NAME", "START_DATE", "END_DATE", "BRONZE_BUCKET"])
 sc, glue_context, spark, job = lc.create_context(args)

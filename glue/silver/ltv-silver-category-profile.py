@@ -1,7 +1,14 @@
+"""
+Profiling helper: list every raw item category with counts, examples and a suggested clean name,
+used to build the version-controlled category mapping.
+Reads:  Bronze order_items
+Writes: CSV of category candidates to the artifacts bucket (temp/)
+"""
+
 import sys
 from awsglue.utils import getResolvedOptions
 from pyspark.sql import functions as F
-import glue.lib.ltv_common as lc
+import ltv_common as lc
 
 args = getResolvedOptions(sys.argv, ["JOB_NAME", "BRONZE_BUCKET", "ARTIFACTS_BUCKET"])
 sc, glue_context, spark, job = lc.create_context(args)
