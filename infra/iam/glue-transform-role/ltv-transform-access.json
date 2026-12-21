@@ -1,0 +1,68 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListBuckets",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket", "s3:GetBucketLocation"],
+      "Resource": [
+        "arn:aws:s3:::ltv-bronze-dea",
+        "arn:aws:s3:::ltv-silver-dea",
+        "arn:aws:s3:::ltv-gold-dea",
+        "arn:aws:s3:::ltv-artifacts-dea"
+      ]
+    },
+    {
+      "Sid": "BronzeReadOnly",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::ltv-bronze-dea/*"
+    },
+    {
+      "Sid": "SilverGoldReadWrite",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+      "Resource": [
+        "arn:aws:s3:::ltv-silver-dea/*",
+        "arn:aws:s3:::ltv-gold-dea/*"
+      ]
+    },
+    {
+      "Sid": "ArtifactsRead",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::ltv-artifacts-dea/*"
+    },
+    {
+      "Sid": "ArtifactsScratchAndAudit",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:DeleteObject"],
+      "Resource": [
+        "arn:aws:s3:::ltv-artifacts-dea/temp/*",
+        "arn:aws:s3:::ltv-artifacts-dea/spark-logs/*",
+        "arn:aws:s3:::ltv-artifacts-dea/audit/*"
+      ]
+    },
+    {
+      "Sid": "BronzeKeyDecryptOnly",
+      "Effect": "Allow",
+      "Action": "kms:Decrypt",
+      "Resource": "arn:aws:kms:us-east-1:<ACCOUNT_ID>:key/<BRONZE_KEY_ID>"
+    },
+    {
+      "Sid": "CuratedAndOpsKeys",
+      "Effect": "Allow",
+      "Action": ["kms:Decrypt", "kms:GenerateDataKey"],
+      "Resource": [
+        "arn:aws:kms:us-east-1:<ACCOUNT_ID>:key/<CURATED_KEY_ID>",
+        "arn:aws:kms:us-east-1:<ACCOUNT_ID>:key/<OPS_KEY_ID>"
+      ]
+    },
+    {
+      "Sid": "ReadCardHashSalt",
+      "Effect": "Allow",
+      "Action": "ssm:GetParameter",
+      "Resource": "arn:aws:ssm:us-east-1:<ACCOUNT_ID>:parameter/ltv/card-hash-salt"
+    }
+  ]
+}

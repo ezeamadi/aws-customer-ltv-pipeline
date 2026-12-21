@@ -1,0 +1,54 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListBuckets",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket", "s3:GetBucketLocation"],
+      "Resource": [
+        "arn:aws:s3:::ltv-bronze-dea",
+        "arn:aws:s3:::ltv-artifacts-dea"
+      ]
+    },
+    {
+      "Sid": "BronzeReadWrite",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+      "Resource": "arn:aws:s3:::ltv-bronze-dea/*"
+    },
+    {
+      "Sid": "ArtifactsRead",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::ltv-artifacts-dea/*"
+    },
+    {
+      "Sid": "ArtifactsScratchWrite",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:DeleteObject"],
+      "Resource": [
+        "arn:aws:s3:::ltv-artifacts-dea/temp/*",
+        "arn:aws:s3:::ltv-artifacts-dea/spark-logs/*",
+        "arn:aws:s3:::ltv-artifacts-dea/audit/*"
+      ]
+    },
+    {
+      "Sid": "ReadDbSecret",
+      "Effect": "Allow",
+      "Action": [
+        "secretsmanager:GetSecretValue",
+        "secretsmanager:DescribeSecret"
+      ],
+      "Resource": "arn:aws:secretsmanager:us-east-1:<ACCOUNT_ID>:secret:<DB_SECRET>"
+    },
+    {
+      "Sid": "UseKeys",
+      "Effect": "Allow",
+      "Action": ["kms:Decrypt", "kms:GenerateDataKey"],
+      "Resource": [
+        "arn:aws:kms:us-east-1:<ACCOUNT_ID>:key/<BRONZE_KEY_ID>",
+        "arn:aws:kms:us-east-1:<ACCOUNT_ID>:key/<CURATED_KEY_ID>"
+      ]
+    }
+  ]
+}

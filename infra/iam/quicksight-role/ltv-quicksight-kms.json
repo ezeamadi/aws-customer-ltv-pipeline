@@ -1,0 +1,20 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadEncryptedLakehouseAndCatalog",
+      "Effect": "Allow",
+      "Action": ["kms:Decrypt", "kms:DescribeKey"],
+      "Resource": [
+        "arn:aws:kms:us-east-1:<ACCOUNT_ID>:key/<CURATED_KEY_ID>",
+        "arn:aws:kms:us-east-1:<ACCOUNT_ID>:key/<OPS_KEY_ID>"
+      ]
+    },
+    {
+      "Sid": "AthenaResultsEncryption",
+      "Effect": "Allow",
+      "Action": ["kms:Decrypt", "kms:GenerateDataKey"],
+      "Resource": ["arn:aws:kms:us-east-1:<ACCOUNT_ID>:key/<CURATED_KEY_ID>"]
+    }
+  ]
+}

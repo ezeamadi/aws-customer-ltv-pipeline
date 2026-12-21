@@ -1,0 +1,17 @@
+{
+  "version": "0",
+  "id": "6c0d8423-3b91-8908-9ea4-d9e9db0dbb1d",
+  "detail-type": "Glue Job State Change",
+  "source": "aws.glue",
+  "account": "<ACCOUNT_ID>",
+  "time": "2026-12-18T22:20:04Z",
+  "region": "us-east-1",
+  "resources": [],
+  "detail": {
+    "jobName": "ltv-gold-customer-snapshot",
+    "severity": "ERROR",
+    "state": "FAILED",
+    "jobRunId": "<JOB_RUN_ID>",
+    "message": "ValueError: MODE must be 'daily' or 'backfill', got 'dayly'"
+  }
+}
