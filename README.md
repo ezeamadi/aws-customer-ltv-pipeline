@@ -185,4 +185,4 @@ Built and run over about one week, then fully torn down. Total AWS cost: **$19.3
 
 ## Dataset
 
-Data Engineering Academy
+Course dataset provided by Data Engineering Academy for educational use. Brand names in the data belong to their owners
